@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "About Us - Ethiopia Needy-Helper" %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- Hero Section -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4">{% trans "About Ethiopia Needy-Helper" %}</h1>
+                <p class="lead text-muted">
+                    {% trans "Connecting compassion with need across Ethiopia" %}
+                </p>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-bullseye fa-3x text-primary"></i>
+                            </div>
+                            <h3 class="card-title text-center">{% trans "Our Mission" %}</h3>
+                            <p class="card-text">
+                                {% trans "To create a trusted platform that efficiently connects individuals and mosques in need with compassionate helpers across Ethiopia, facilitating support through financial aid and knowledge sharing." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-eye fa-3x text-success"></i>
+                            </div>
+                            <h3 class="card-title text-center">{% trans "Our Vision" %}</h3>
+                            <p class="card-text">
+                                {% trans "To build a nationwide network of support where no one in Ethiopia has to face hardship alone, and every act of kindness finds its way to those who need it most." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-5">
+                    <h2 class="mb-4">{% trans "Our Story" %}</h2>
+                    <p>
+                        {% trans "Ethiopia Needy-Helper was born from a simple observation: while many people in Ethiopia face challenges and need support, there are also many compassionate individuals willing to help. However, there was no efficient way to connect these two groups." %}
+                    </p>
+                    <p>
+                        {% trans "Founded in 2024, our platform bridges this gap by providing a secure, transparent, and user-friendly portal where needy individuals and mosques can register their needs, and helpers can find verified cases to support in their preferred way - whether through financial assistance or knowledge sharing." %}
+                    </p>
+                    <p>
+                        {% trans "We believe in the power of community and the Ethiopian spirit of helping one another. Our platform is built on trust, verification, and the shared goal of making a positive impact across our nation." %}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Values -->
+            <h2 class="text-center mb-4">{% trans "Our Core Values" %}</h2>
+            <div class="row mb-5">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+                            <h5>{% trans "Trust & Verification" %}</h5>
+                            <p class="text-muted small">
+                                {% trans "Every case is verified to ensure authenticity and build trust within our community." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-globe-africa fa-2x text-success mb-3"></i>
+                            <h5>{% trans "Inclusivity" %}</h5>
+                            <p class="text-muted small">
+                                {% trans "Available in multiple Ethiopian languages to serve everyone across the nation." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-handshake fa-2x text-warning mb-3"></i>
+                            <h5>{% trans "Community" %}</h5>
+                            <p class="text-muted small">
+                                {% trans "Building a supportive network where people help each other in times of need." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How We Work -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-5">
+                    <h2 class="mb-4">{% trans "How We Ensure Safety & Trust" %}</h2>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-check-circle text-success me-2"></i> {% trans "Verification Process" %}</h5>
+                            <p>
+                                {% trans "All needy registrations undergo a thorough verification process by our team to ensure authenticity." %}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-lock text-primary me-2"></i> {% trans "Privacy Protection" %}</h5>
+                            <p>
+                                {% trans "Contact information is protected and only shared when a helper commits to offering help." %}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-file-alt text-info me-2"></i> {% trans "Documentation" %}</h5>
+                            <p>
+                                {% trans "Required documentation ensures transparency and accountability for all cases." %}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-flag text-danger me-2"></i> {% trans "Reporting System" %}</h5>
+                            <p>
+                                {% trans "Community reporting system to flag any suspicious activity or misuse of the platform." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="text-center mb-5">
+                <h3 class="mb-4">{% trans "Available Languages" %}</h3>
+                <div class="row justify-content-center">
+                    <div class="col-auto">
+                        <span class="badge bg-primary p-3 m-1">English</span>
+                        <span class="badge bg-success p-3 m-1">አማርኛ</span>
+                        <span class="badge bg-warning p-3 m-1">Afaan Oromoo</span>
+                        <span class="badge bg-info p-3 m-1">Soomaali</span>
+                        <span class="badge bg-danger p-3 m-1">ትግርኛ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5 text-center">
+                    <h3 class="mb-4">{% trans "Get in Touch" %}</h3>
+                    <p class="mb-4">
+                        {% trans "Have questions or suggestions? We'd love to hear from you." %}
+                    </p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-envelope fa-2x text-primary mb-2"></i>
+                            <h5>{% trans "Email" %}</h5>
+                            <p>support@needyhelper.et</p>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-phone fa-2x text-success mb-2"></i>
+                            <h5>{% trans "Phone" %}</h5>
+                            <p>+251 911 123 456</p>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-map-marker-alt fa-2x text-warning mb-2"></i>
+                            <h5>{% trans "Address" %}</h5>
+                            <p>{% trans "Addis Ababa, Ethiopia" %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

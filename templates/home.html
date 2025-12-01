@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Home - Ethiopia Needy-Helper Support Portal" %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    {% trans "Connecting Help with Need" %}
+                </h1>
+                <p class="lead mb-4">
+                    {% trans "A platform where compassionate helpers can connect with individuals and mosques in need across Ethiopia. Your support can change lives." %}
+                </p>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="{% url 'needy_list' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search me-2"></i> {% trans "Find Someone to Help" %}
+                    </a>
+                    <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i> {% trans "Join Us" %}
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                     alt="{% trans 'Helping hands' %}" 
+                     class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5 bg-light mb-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card p-4 bg-white rounded shadow-sm">
+                    <h2 class="display-4 text-primary">{{ total_needy }}</h2>
+                    <p class="text-muted">{% trans "People & Mosques Helped" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card p-4 bg-white rounded shadow-sm">
+                    <h2 class="display-4 text-danger">{{ urgent_cases }}</h2>
+                    <p class="text-muted">{% trans "Urgent Cases" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card p-4 bg-white rounded shadow-sm">
+                    <h2 class="display-4 text-success">{{ total_helpers }}</h2>
+                    <p class="text-muted">{% trans "Active Helpers" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card p-4 bg-white rounded shadow-sm">
+                    <h2 class="display-4 text-warning">{{ verified_cases }}</h2>
+                    <p class="text-muted">{% trans "Verified Cases" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works py-5 mb-5">
+    <div class="container">
+        <h2 class="text-center mb-5">{% trans "How It Works" %}</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="h4 mb-0">1</span>
+                        </div>
+                        <h4 class="card-title">{% trans "Register" %}</h4>
+                        <p class="card-text">
+                            {% trans "Create an account as either a needy person/mosque or as a helper offering support." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="h4 mb-0">2</span>
+                        </div>
+                        <h4 class="card-title">{% trans "Connect" %}</h4>
+                        <p class="card-text">
+                            {% trans "Helpers can browse and filter needy cases. Needy can share their stories and needs." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="h4 mb-0">3</span>
+                        </div>
+                        <h4 class="card-title">{% trans "Make a Difference" %}</h4>
+                        <p class="card-text">
+                            {% trans "Helpers offer support through money or knowledge. Needy receive the help they need." %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Cases -->
+<section class="recent-cases py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{% trans "Recent Cases Needing Help" %}</h2>
+            <a href="{% url 'needy_list' %}" class="btn btn-outline-primary">
+                {% trans "View All Cases" %} <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+        
+        <div class="row">
+            {% for needy in recent_cases %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm needy-card">
+                    <div class="card-header bg-white border-0 pb-0">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="badge bg-{% if needy.category == 'individual' %}info{% else %}warning{% endif %}">
+                                {{ needy.get_category_display }}
+                            </span>
+                            {% if needy.is_urgent %}
+                            <span class="badge bg-danger">
+                                <i class="fas fa-exclamation-circle"></i> {% trans "URGENT" %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ needy.full_name|truncatechars:30 }}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="fas fa-map-marker-alt text-primary me-1"></i>
+                            {{ needy.region.name }}, {{ needy.city.name }}
+                        </p>
+                        <p class="card-text">
+                            {{ needy.reason_for_help|truncatechars:100 }}
+                        </p>
+                        <div class="mb-3">
+                            <span class="badge bg-{% if needy.help_type == 'money' %}success{% elif needy.help_type == 'knowledge' %}info{% else %}primary{% endif %}">
+                                {% if needy.help_type == 'money' %}
+                                    <i class="fas fa-money-bill-wave"></i>
+                                {% elif needy.help_type == 'knowledge' %}
+                                    <i class="fas fa-graduation-cap"></i>
+                                {% else %}
+                                    <i class="fas fa-hands-helping"></i>
+                                {% endif %}
+                                {{ needy.get_help_type_display }}
+                            </span>
+                        </div>
+                        {% if needy.amount_needed %}
+                        <p class="fw-bold text-primary">
+                            <i class="fas fa-ethereum"></i> {{ needy.amount_needed }} ETB
+                        </p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{% url 'needy_detail' needy.pk %}" class="btn btn-outline-primary w-100">
+                            {% trans "View Details" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle me-2"></i>
+                    {% trans "No recent cases available. Check back soon!" %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="mb-4">{% trans "Ready to Make a Difference?" %}</h2>
+                <p class="lead mb-4">
+                    {% trans "Whether you need help or want to help, join our community today and be part of the change." %}
+                </p>
+                <div class="d-grid gap-3 d-md-flex justify-content-center">
+                    <a href="{% url 'register' %}?type=needy" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-user-injured me-2"></i> {% trans "I Need Help" %}
+                    </a>
+                    <a href="{% url 'register' %}?type=helper" class="btn btn-success btn-lg px-4">
+                        <i class="fas fa-hand-holding-heart me-2"></i> {% trans "I Want to Help" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
